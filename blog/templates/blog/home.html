@@ -1,0 +1,58 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Home - Django Blog{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4 fw-bold"><i class="bi bi-journal-text"></i> Django Blog</h1>
+  <p class="lead text-secondary">A simple Django blog with authors, categories, posts, and comments.</p>
+  <hr class="border-secondary w-50 mx-auto">
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary text-center h-100">
+      <div class="card-body">
+        <h2 class="display-5 fw-bold text-success">{{ post_count }}</h2>
+        <p class="text-secondary mb-0">Posts</p>
+        <a href="{% url 'post-list' %}" class="btn btn-outline-success btn-sm mt-3">View Posts</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary text-center h-100">
+      <div class="card-body">
+        <h2 class="display-5 fw-bold text-info">{{ author_count }}</h2>
+        <p class="text-secondary mb-0">Authors</p>
+        <a href="{% url 'author-list' %}" class="btn btn-outline-info btn-sm mt-3">View Authors</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary text-center h-100">
+      <div class="card-body">
+        <h2 class="display-5 fw-bold text-warning">{{ category_count }}</h2>
+        <p class="text-secondary mb-0">Categories</p>
+        <a href="{% url 'category-list' %}" class="btn btn-outline-warning btn-sm mt-3">View Categories</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card bg-black border-secondary">
+  <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Posts</h5>
+    <a href="{% url 'post-list' %}" class="btn btn-outline-primary btn-sm">View All</a>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for post in recent_posts %}
+      <li class="list-group-item bg-black text-secondary d-flex justify-content-between align-items-center">
+        <a href="{% url 'post-detail' post.pk %}" class="text-decoration-none text-light">{{ post.title }}</a>
+        <small class="text-secondary">{{ post.created_at|date:"M d, Y" }}</small>
+      </li>
+    {% empty %}
+      <li class="list-group-item bg-black text-secondary">No posts yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
